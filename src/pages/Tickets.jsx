@@ -1,6 +1,5 @@
 import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import './Tickets.scss';
 
 export const Tickets = () => {
   useEffect(() => {

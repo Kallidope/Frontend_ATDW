@@ -1,5 +1,3 @@
-import './TicketCard.scss';
-
 export const TicketCard = ({ nombre, codigo, estado, cantidad, imagen = '🎫' }) => {
   const estadoClass = estado.toLowerCase().replace(' ', '-');
 

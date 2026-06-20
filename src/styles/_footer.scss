@@ -32,6 +32,17 @@
   }
 
   &__title {
+   
+    font-size: 16px;
+    font-weight: $fuente-weight-bold;
+    margin: 0;
+    color: $color-blanco;
+  }
+    &__title_N {
+    height: 100px;
+    display: flex;
+    justify-content: center; /* Centra horizontalmente */
+    align-items: center;     /* Centra verticalmente */
     font-size: 16px;
     font-weight: $fuente-weight-bold;
     margin: 0;
@@ -83,7 +94,7 @@
   &__bottom {
     text-align: center;
     font-size: 14px;
-    color: rgba($color-blanco, 0.8);
+     color: $color-secundario
 
     p {
       margin: 0;
