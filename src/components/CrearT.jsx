@@ -1,17 +1,11 @@
-import { useState } from "react";
-
-
-
 function CrearT() {
-  const [vista, setVista] = useState("inicio");
-  const [seccion, setSeccion] = useState("nuevo");
+
 
   return (
     <main className="home-page">
       
 
             <section className="contenido">
-              {seccion === "nuevo" && (
                 <form className="formulario">
                   <h3>Nuevo ticket</h3>
                   <p>Completa el formulario para crear tu solicitud.</p>
@@ -68,36 +62,9 @@ function CrearT() {
                     </button>
                   </div>
                 </form>
-              )}
+              
 
-              {seccion === "registro" && (
-                <section className="registro">
-                  <h3>Registro de comunicaciones</h3>
 
-                  <article>
-                    <strong>Soporte técnico</strong>
-                    <span>06/06/2026 16:20</span>
-                    <p>Solicitud recibida. El equipo revisará la información enviada.</p>
-                  </article>
-
-                  <article>
-                    <strong>Usuario</strong>
-                    <span>06/06/2026 16:20</span>
-                    <p>Se adjunta evidencia del problema.</p>
-                    <small>captura_pantalla.png</small>
-                  </article>
-                </section>
-              )}
-
-              {seccion === "ayuda" && (
-                <section className="ayuda-box">
-                  <h3>Ayuda</h3>
-                  <p>
-                    Completa los datos del formulario, describe el problema y adjunta
-                    una imagen si es necesario. Luego presiona Crear ticket.
-                  </p>
-                </section>
-              )}
             </section>
           
         </main>
