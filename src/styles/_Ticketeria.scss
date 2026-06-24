@@ -42,7 +42,7 @@
     button {
         @include boton;
         padding: 12px;
-        background-color: $color-primario-Login;
+        
         color: white;
         font-weight: bold;
 
@@ -52,6 +52,9 @@
     }
 }
   .tickets-container {
+    display: flex;
+    justify-content: center; 
+    width: 100%;
 
 
     h2 {
@@ -62,9 +65,10 @@
       width: 100%;
       border-collapse: collapse;
       background-color: white;
+    
 
       th {
-        background-color: #0054a6;
+        background-color: $color-primario;
         color: white;
       }
 

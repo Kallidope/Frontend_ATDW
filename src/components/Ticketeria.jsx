@@ -4,38 +4,27 @@ function Ticketeria(){
  const navigate = useNavigate();   
  const tickets = [
     {
-      id:"TK001",
-      nombre:"",
-      estado:"",
-      prioridad:"",
-      fecha_Creacion:"",
-      id_cliente:"",
-      id_Tecnico:"",
-      Descripcion:"",
-      Adjunto:"",
+      id:"00001",
+      nombre:"Errorxd",
+      estado:"abierto",
+      prioridad:"rojo",
+      fecha_Creacion:"12/02/2099",
+      id_cliente:"mcamposc9",
+      id_Tecnico:"mcamposc10",
+      Descripcion:"lorem ipsum",
+      Adjunto:"xd.png",
+      zona:"magallanes",
+      tipo:"informatica"
      
       
     },
-    {
-      id: "TK002",
-      zona: "Escalera Mecánica",
-      tipo: "Mecánica",
-      prioridad: "Rojo",
-      estado: "Pendiente"
-    },
-    {
-      id: "TK003",
-      zona: "Bodega",
-      tipo: "Electricidad",
-      prioridad: "Amarillo",
-      estado: "En Proceso"
-    }
+    
   ];
   
   return (
     <main className="ticketeria">
 
-      <h1>Sistema de Tickets de Infraestructura</h1>
+      <h1>Sistema de Tickets</h1>
 
  
           <section>
@@ -43,9 +32,10 @@ function Ticketeria(){
         <h2>Listado de Tickets</h2>
 
         <div className="button-container">
-          <button
+          <button 
             type="button"
-            onClick={() => navigate("/CrearTicketPage")}
+            className="btn-primario"
+            onClick={() => navigate("/Crear")}
           >
             Tickets +
           </button>
@@ -56,9 +46,10 @@ function Ticketeria(){
 
         <table>
 
-          <thead>
+          <thead> 
             <tr>
               <th>ID</th>
+              <th>Nombre</th>
               <th>Zona</th>
               <th>Tipo Falla</th>
               <th>Prioridad</th>
@@ -80,8 +71,10 @@ function Ticketeria(){
                     ticket.id
                   )}
                 </td>
+                <td>{ticket.nombre}</td>
                 <td>{ticket.zona}</td>
                 <td>{ticket.tipo}</td>
+                
 
                 <td>
                   <span className={`prioridad ${ticket.prioridad.toLowerCase()}`}>
@@ -90,6 +83,7 @@ function Ticketeria(){
                 </td>
 
                 <td>{ticket.estado}</td>
+             
 
               </tr>
 
