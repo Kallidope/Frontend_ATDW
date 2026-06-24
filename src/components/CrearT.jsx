@@ -29,7 +29,7 @@ function CrearT() {
                         <option>Iluminación</option>
                         <option>Climatización</option>
                         <option>Enchufes</option>
-                        <option>Puertas</option>
+                        <option>informatica</option>
                       </select>
                     </div>
                   </div>
@@ -41,6 +41,14 @@ function CrearT() {
                     <option>Pasillo</option>
                     <option>Bodega</option>
                     <option>Entrada</option>
+                  </select>
+                     <label htmlFor="Sucursal">Sucursal</label>
+                  <select id="Sucursal">
+                    <option>Seleccione su Sucursal</option>
+                    <option>el infierno</option>
+                    <option>el tercer impacto</option>
+                    <option>la isla de jefrey epstein</option>
+                    <option>magallanes</option>
                   </select>
 
                   <label htmlFor="descripcion">Descripción del problema</label>
