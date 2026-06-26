@@ -1,136 +1,176 @@
-@import "./_mixins.scss";
-
-.ticketeria {
+.admin-page {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  background: #f5f5f5;
   padding: 30px;
+  gap: 22px;
+}
 
-  h1 {
+.admin-menu {
+  background: #f5f5f5;
+  min-height: 100vh;
+
+  .admin-title {
+    background: #0b63ce;
+    color: white;
+    padding: 28px 20px;
+    margin-bottom: 22px;
     text-align: center;
-    margin-bottom: 30px;
-  }
-
-  .dashboard {
-    display: flex;
-    gap: 20px;
-    margin-bottom: 40px;
-
-    .card {
-      flex: 1;
-      text-align: center;
-      padding: 20px;
-      border-radius: 10px;
-      background-color: #f5f5f5;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
-
-      h3 {
-        margin-bottom: 10px;
-      }
-
-      p {
-        font-size: 28px;
-        font-weight: bold;
-      }
-    }
-  }
-  
-.header-tickets {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-
-.button-container {
-    button {
-        @include boton;
-        padding: 12px;
-        
-        color: white;
-        font-weight: bold;
-
-        &:hover {
-            background-color: $color-boton-Login;
-        }
-    }
-}
-  .tickets-container {
-    display: flex;
-    justify-content: center; 
-    width: 100%;
-
 
     h2 {
-      margin-bottom: 15px;
+      color: white;
+      margin-bottom: 8px;
+      font-size: 24px;
+      line-height: 1.25;
     }
 
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      background-color: white;
-    
-
-      th {
-        background-color: $color-primario;
-        color: white;
-      }
-
-      th,
-      td {
-        border: 1px solid #dcdcdc;
-        padding: 12px;
-        text-align: center;
-      }
-
-      tr:hover {
-        background-color: #f5f5f5;
-      }
+    p {
+      color: white;
     }
   }
 
-  .prioridad {
-    padding: 5px 10px;
-    border-radius: 6px;
-    color: white;
+  button {
+    width: 100%;
+    display: block;
+    background: white;
+    color: #111;
+    border: none;
+    border-left: 6px solid #0b63ce;
+    padding: 18px;
+    margin-bottom: 14px;
+    text-align: left;
     font-weight: bold;
+    font-size: 15px;
+    cursor: pointer;
   }
 
-  .verde {
-    background-color: #22c55e;
+  button:hover {
+    background: #f1f5f9;
   }
 
-  .amarillo {
-    background-color: #facc15;
-    color: black;
-  }
-
-  .rojo {
-    background-color: #ef4444;
+  .btn-volver {
+    color: #0b63ce;
+    text-align: center;
   }
 }
 
+.admin-main {
+  background: white;
+  border: 1px solid #d7dce3;
+  padding: 28px;
 
-@media (max-width: 1024px) {
-  .dashboard {
-    flex-wrap: wrap;
+  header {
+    margin-bottom: 22px;
+
+    h1 {
+      margin-bottom: 5px;
+    }
+
+    p {
+      color: #555;
+    }
   }
 }
 
+.admin-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  margin-bottom: 22px;
 
-@media (max-width: 768px) {
-
-  .dashboard {
-    flex-direction: column;
+  article {
+    border: 1px solid #d7dce3;
+    padding: 20px;
+    background: white;
   }
 
-  .header-tickets {
-    flex-direction: column;
-    gap: 10px;
+  strong {
+    font-size: 32px;
+    color: #0b63ce;
   }
+
+  p {
+    margin-top: 8px;
+    color: #555;
+  }
+}
+
+.admin-graficos {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 18px;
+  margin-bottom: 22px;
+
+  article {
+    border: 1px solid #d7dce3;
+    background: white;
+    padding: 22px;
+  }
+}
+
+.bar-chart {
+  height: 190px;
+  display: flex;
+  align-items: end;
+  gap: 28px;
+  padding-top: 20px;
+
+  span {
+    width: 55px;
+    background: #0b63ce;
+    color: white;
+    text-align: center;
+    padding-top: 8px;
+  }
+
+  span:last-child {
+    background: #ef4444;
+  }
+}
+
+.baja,
+.media,
+.alta,
+.critica {
+  display: inline-block;
+  width: 13px;
+  height: 13px;
+  margin-right: 8px;
+}
+
+.baja { background: #22c55e; }
+.media { background: #facc15; }
+.alta { background: #f97316; }
+.critica { background: #ef4444; }
+
+.admin-tabla {
+  border: 1px solid #d7dce3;
+  background: white;
+  padding: 22px;
 
   table {
-    font-size: 12px;
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
   }
 
   th,
   td {
-    padding: 6px;
+    border: 1px solid #d7dce3;
+    padding: 12px;
+    text-align: left;
+  }
+
+  th {
+    background: #f0f4f8;
+  }
+}
+
+@media (max-width: 900px) {
+  .admin-page,
+  .admin-stats,
+  .admin-graficos {
+    grid-template-columns: 1fr;
   }
 }

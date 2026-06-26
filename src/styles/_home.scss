@@ -1,238 +1,98 @@
-@import '../styles/variables';
-@import '../styles/mixins';
-
-.home {
-  background-color: $color-fondo;
-  min-height: calc(100vh - 200px);
-  padding: $espaciado-xxl $espaciado-md;
-
-  .container {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 0 $espaciado-md;
-  }
-
-  &__main {
-    display: grid;
-    grid-template-columns: 1fr;
-    grid-template-rows: auto;
-    gap: $espaciado-xxl;
-  }
-
-  &__section-title {
-    font-size: $fuente-size-h2;
-    color: $color-primario;
-    margin-bottom: $espaciado-lg;
-    text-align: center;
-    font-weight: $fuente-weight-bold;
-  }
-
-  &__estadisticas {
-    width: 100%;
-  }
-
-  &__tickets {
-    width: 100%;
-  }
-
-  @include responsive-tablet {
-    padding: $espaciado-lg $espaciado-md;
-  }
-
-  @include responsive-mobile {
-    padding: $espaciado-md;
-  }
+.home-page {
+  background: #f4f7fb;
+  padding: 30px;
 }
 
-// Estadísticas Grid
-.estadisticas-grid {
-  @include grid-responsive(3, $espaciado-lg);
-  margin-bottom: $espaciado-xxl;
-
-  @include responsive-tablet {
-    grid-template-columns: repeat(2, 1fr);
-    gap: $espaciado-md;
-  }
-
-  @include responsive-mobile {
-    grid-template-columns: 1fr;
-    gap: $espaciado-md;
-  }
+.home-hero,
+.home-resumen,
+.home-tabla {
+  background: white;
+  border: 1px solid #d9e2ef;
+  padding: 25px;
+  margin-bottom: 22px;
 }
 
-// Tarjeta de Estadística
-.estadistica-card {
-  @include card;
-  text-align: center;
-  padding: $espaciado-lg;
-  background: linear-gradient(135deg, #e8f4f8 0%, #cce5ff 100%);
-  border-left: 4px solid $color-primario;
-
-  &__numero {
-    font-size: 36px;
-    font-weight: $fuente-weight-bold;
-    color: $color-primario;
-    margin-bottom: $espaciado-sm;
-  }
-
-  &__label {  
-    font-size: 16px;
-    color: $color-texto;
-    font-weight: $fuente-weight-semibold;
-    margin-bottom: $espaciado-sm;
-  }
-
-  &__porcentaje {
-    font-size: 24px;
-    font-weight: $fuente-weight-bold;
-    color: $color-primario;
-    background-color: rgba($color-primario, 0.1);
-    padding: $espaciado-sm;
-    border-radius: $border-radius-md;
-  }
-
-  &--critico {
-    background: linear-gradient(135deg, #ffe8e8 0%, #ffcccc 100%);
-    border-left-color: $color-error;
-
-    .estadistica-card__numero,
-    .estadistica-card__porcentaje {
-      color: $color-error;
-    }
-  }
-
-  &--resuelto {
-    background: linear-gradient(135deg, #e8f8e8 0%, #ccffcc 100%);
-    border-left-color: $color-exito;
-
-    .estadistica-card__numero,
-    .estadistica-card__porcentaje {
-      color: $color-exito;
-    }
-  }
-}
-
-// Gráfico de Estadísticas
-.estadisticas-chart {
-  @include card;
-  margin-top: $espaciado-xxl;
-  padding: $espaciado-lg;
-
-  &__title {
-    text-align: center;
-    font-size: $fuente-size-h3;
-    color: $color-primario;
-    margin-bottom: $espaciado-lg;
-  }
-}
-
-.chart-container {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: $espaciado-lg;
-  align-items: center;
-
-  @include responsive-tablet {
-    grid-template-columns: 1fr;
-    gap: $espaciado-md;
-  }
-
-  @include responsive-mobile {
-    grid-template-columns: 1fr;
-  }
-}
-
-.pie-chart {
-  width: 100%;
-  max-width: 300px;
-  height: auto;
-  justify-self: center;
-}
-
-.chart-legend {
+.home-hero {
+  min-height: 220px;
   display: flex;
-  flex-direction: column;
-  gap: $espaciado-md;
-  padding: $espaciado-md;
-  background-color: rgba($color-secundario, 0.3);
-  border-radius: $border-radius-md;
-}
-
-.legend-item {
-  @include flex-between;
   align-items: center;
-  gap: $espaciado-md;
-  font-size: 14px;
-  color: $color-texto;
 
-  .legend-color {
-    width: 16px;
-    height: 16px;
-    border-radius: $border-radius-sm;
-    flex-shrink: 0;
+  h1 {
+    font-size: 38px;
+    margin-bottom: 12px;
+  }
+
+  span {
+    color: #0b63ce;
+  }
+
+  p {
+    color: #555;
+    margin-bottom: 8px;
   }
 }
 
-// Contenedor de Tickets
-.tickets-container {
+.home-actions {
+  margin-top: 25px;
+
+  button {
+    margin-right: 12px;
+    padding: 12px 22px;
+    border: none;
+    background: #0b63ce;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+  }
+
+  button:last-child {
+    background: white;
+    color: #0b63ce;
+    border: 1px solid #0b63ce;
+  }
+}
+
+.home-cards {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: $espaciado-xxl;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
 
-  @include responsive-tablet {
-    grid-template-columns: 1fr;
-    gap: $espaciado-lg;
+  article {
+    border: 1px solid #d9e2ef;
+    padding: 18px;
   }
 
-  @include responsive-mobile {
-    grid-template-columns: 1fr;
-    gap: $espaciado-lg;
-  }
-}
-
-// Sección de Tickets
-.tickets-section {
-  @include card;
-  padding: $espaciado-lg;
-
-  &__title {
-    display: flex;
-    align-items: center;
-    gap: $espaciado-md;
-    font-size: $fuente-size-h2;
-    color: $color-primario;
-    margin-bottom: $espaciado-lg;
-    font-weight: $fuente-weight-bold;
+  strong {
+    font-size: 28px;
+    color: #0b63ce;
   }
 
-  &__count {
-    display: inline-flex;
-    @include flex-center;
-    width: 40px;
-    height: 40px;
-    background-color: $color-primario;
-    color: $color-blanco;
-    border-radius: 50%;
-    font-size: 14px;
-    font-weight: $fuente-weight-bold;
+  p {
+    margin-top: 6px;
+    color: #555;
   }
 }
 
-// Grid de Tickets
-.tickets-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: $espaciado-md;
-
-  @include responsive-desktop {
-    grid-template-columns: 1fr;
+.home-tabla {
+  table {
+    width: 100%;
+    border-collapse: collapse;
   }
 
-  @include responsive-tablet {
-    grid-template-columns: 1fr;
+  th,
+  td {
+    border: 1px solid #d9e2ef;
+    padding: 12px;
+    text-align: left;
   }
 
-  @include responsive-mobile {
+  th {
+    background: #f0f4f8;
+  }
+}
+
+@media (max-width: 800px) {
+  .home-cards {
     grid-template-columns: 1fr;
   }
 }
