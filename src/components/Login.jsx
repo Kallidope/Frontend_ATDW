@@ -3,17 +3,12 @@ import { useNavigate } from "react-router-dom";
 function Login() {
   const navigate = useNavigate();
 
-  const handleSubmit = (e) => {
-    e.preventDefault(); 
-    navigate("/TicketeriaPage");
-  };
-
   return (
     <main className="login-container">
       <div className="login-box">
         <h2>Inicio de sesión</h2>
 
-        <form onSubmit={handleSubmit}>
+        <form >
           <div className="form-group">
             <label>Correo</label>
             <input type="email" />
@@ -24,9 +19,10 @@ function Login() {
             <input type="password" />
           </div>
 
-          <button type="submit" className="btn-primario">
+          <button onClick={() => navigate("/DefaultPage")} type="submit" className="btn-primario">
             Iniciar sesión
           </button>
+          <button onClick={() => navigate("/AdminPage")}>Ingresar como Admin</button>
         </form>
       </div>
     </main>

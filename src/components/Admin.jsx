@@ -1,17 +1,32 @@
-function TicketeriaPage() {
-  const tickets = [
-    ["#TK-2024-0029", "Falla en iluminación - Pasillo 3", "Media", "Abierto"],
-    ["#TK-2024-0028", "Error en sistema de aire - Sala 2", "Alta", "En progreso"],
-    ["#TK-2024-0026", "Enchufe dañado - Oficina 5", "Media", "Abierto"],
-    ["#TK-2024-0024", "Pintura en mal estado - Lobby", "Baja", "En progreso"],
+function Admin() {
+ const tickets = [
+    {
+      id:"00001",
+      nombre:"Errorxd",
+      estado:"abierto",
+      prioridad:"rojo",
+      fecha_Creacion:"12/02/2099",
+      id_cliente:"mcamposc9",
+      id_Tecnico:"mcamposc10",
+      Descripcion:"lorem ipsum",
+      Adjunto:"xd.png",
+      zona:"magallanes",
+      tipo:"informatica"
+     
+      
+    },
+    
+    
+
+    
   ];
 
   return (
     <main className="admin-page">
       <aside className="admin-menu">
         <div className="admin-title">
-          <h2>ADMIN<br />TÉCNICO</h2>
-          <p>Panel y gestión</p>
+          <h2>Bienvenido</h2>
+          
         </div>
 
         <button>Dashboard</button>
@@ -21,9 +36,7 @@ function TicketeriaPage() {
         <button>Historial de tickets</button>
         <button>Reportes</button>
 
-        <button className="btn-volver" onClick={() => window.history.back()}>
-          Volver
-        </button>
+
       </aside>
 
       <section className="admin-main">
@@ -63,30 +76,57 @@ function TicketeriaPage() {
           <h3>Tickets asignados</h3>
 
           <table>
-            <thead>
-              <tr>
-                <th>ID</th>
-                <th>Título</th>
-                <th>Prioridad</th>
-                <th>Estado</th>
-              </tr>
-            </thead>
 
-            <tbody>
-              {tickets.map((t) => (
-                <tr key={t[0]}>
-                  <td>{t[0]}</td>
-                  <td>{t[1]}</td>
-                  <td>{t[2]}</td>
-                  <td>{t[3]}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+          <thead> 
+            <tr>
+              <th>ID</th>
+              <th>Nombre</th>
+              <th>Zona</th>
+              <th>Tipo Falla</th>
+              <th>Prioridad</th>
+              <th>Estado</th>
+            </tr>
+          </thead>
+
+          <tbody>
+
+            {tickets.map((ticket) => (
+
+              <tr key={ticket.id}>
+                <td>
+                  {ticket.id === "TK001" ? (
+                    <Link to="/TicketPage">
+                      {ticket.id}
+                    </Link>
+                  ) : (
+                    ticket.id
+                  )}
+                </td>
+                <td>{ticket.nombre}</td>
+                <td>{ticket.zona}</td>
+                <td>{ticket.tipo}</td>
+                
+
+                <td>
+                  <span className={`prioridad ${ticket.prioridad.toLowerCase()}`}>
+                    {ticket.prioridad}
+                  </span>
+                </td>
+
+                <td>{ticket.estado}</td>
+             
+
+              </tr>
+
+            ))}
+
+          </tbody>
+
+        </table>
         </section>
       </section>
     </main>
   );
 }
 
-export default TicketeriaPage;
+export default Admin;

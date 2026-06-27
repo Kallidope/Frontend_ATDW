@@ -1,5 +1,6 @@
 import { useNavigate } from "react-router-dom";
 import { Link } from "react-router-dom";
+
 function Ticketeria(){
  const navigate = useNavigate();   
  const tickets = [
@@ -19,31 +20,32 @@ function Ticketeria(){
       
     },
     
+    
+
+    
   ];
   
   return (
-    <main className="ticketeria">
-
-      <h1>Sistema de Tickets</h1>
-
- 
-          <section>
-      <div className="header-tickets">
-        <h2>Listado de Tickets</h2>
-
-        <div className="button-container">
-          <button 
-            type="button"
-            className="btn-primario"
-            onClick={() => navigate("/Crear")}
-          >
-            Tickets +
-          </button>
+    <main className="admin-page">
+      
+      <aside className="admin-menu">
+        <div className="admin-title">
+          <h2>Bienvenido</h2>
+          
         </div>
-      </div>
-    </section>
-      <section className="tickets-container">
 
+        <button onClick={() => navigate("/DefaultPage")}>Tickets propios</button>
+        <button>Tickets por revisar</button>
+        <button>Finalizar sesion</button>
+
+      </aside>
+      <section className="admin-main">
+        <h2>Listado de Tickets</h2>
+                <div className="button-containe">
+          <button type="button" className="btn-primario" onClick={() => navigate("/CrearPage")}> Tickets +</button>
+        </div>
+      <section className="admin-tabla">
+        
         <table>
 
           <thead> 
@@ -93,6 +95,7 @@ function Ticketeria(){
 
         </table>
 
+      </section>
       </section>
 
     </main>

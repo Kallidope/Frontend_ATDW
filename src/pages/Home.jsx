@@ -18,8 +18,8 @@ function Home() {
           <p>Crea, revisa y da seguimiento a tus solicitudes de forma rápida.</p>
 
           <div className="home-actions">
-            <button onClick={() => navigate("/CrearTicketPage")}>Crear ticket</button>
-            <button onClick={() => navigate("/TicketeriaPage")}>Ingresar como Admin</button>
+            
+            <button onClick={() => navigate("/AdminPage")}>Ingresar como Admin</button>
           </div>
         </div>
       </section>

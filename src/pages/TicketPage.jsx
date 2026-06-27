@@ -1,4 +1,4 @@
-import Ticket from "../components/Ticket";
+import Ticket from "../components/TicketForm";
 function TicketPage(){
     return(
         <Ticket/>

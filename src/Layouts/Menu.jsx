@@ -6,17 +6,8 @@ function Menu() {
     <nav className="menu-nav">
       <ul>
         <img src={logo} alt="logo cencosud" className="logo"/>
-
         <li>
-          <Link to="/">Home</Link>
-        </li>
-
-        <li>
-          <Link to="/Login">Login</Link>
-        </li>
-
-        <li>
-          <Link to="/Contacto">Contacto</Link>
+          <Link to="/">Login</Link>
         </li>
       </ul>
     </nav>
