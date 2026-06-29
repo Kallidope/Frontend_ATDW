@@ -4,4 +4,4 @@ function TicketPage(){
         <Ticket/>
     );
 }
-export default TicketPage
+export default TicketPage;
